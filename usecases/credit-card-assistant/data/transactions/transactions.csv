@@ -1,0 +1,8 @@
+transaction_id,customer_id,category,amount_cents
+T001,C001,groceries,8200
+T002,C001,groceries,6400
+T003,C001,transit,5000
+T004,C001,groceries,-1200
+T005,C002,travel,90000
+T006,C002,dining,24000
+T007,C002,travel,22000

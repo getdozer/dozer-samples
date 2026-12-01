@@ -1,0 +1,5 @@
+[
+  {"id":"market","name":"Market Card","annual_fee":0,"description":"Grocery purchases and everyday supermarket spending. No annual fee.","rates":{"groceries":4,"other":1}},
+  {"id":"metro","name":"Metro Card","annual_fee":0,"description":"Public transit, trains, buses, commuting and dining. No annual fee.","rates":{"transit":4,"dining":3,"other":1}},
+  {"id":"journey","name":"Journey Card","annual_fee":95,"description":"Travel, flights, hotels and dining. Annual fee of 95 dollars.","rates":{"travel":5,"dining":3,"other":1}}
+]

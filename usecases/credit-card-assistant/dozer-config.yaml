@@ -1,0 +1,49 @@
+app_name: card_assistant
+api:
+  rest:
+    host: 127.0.0.1
+    port: 7812
+  grpc:
+    host: 127.0.0.1
+    port: 7813
+connections:
+  - name: sample_bank
+    config: !LocalStorage
+      details:
+        path: data
+      tables:
+        - !Table
+          name: customers
+          config: !CSV
+            path: customers
+            extension: .csv
+        - !Table
+          name: transactions
+          config: !CSV
+            path: transactions
+            extension: .csv
+sources:
+  - name: customers
+    table_name: customers
+    connection: sample_bank
+  - name: transactions
+    table_name: transactions
+    connection: sample_bank
+sql: |
+  SELECT customer_id, annual_fee_cap
+    INTO preferences FROM customers;
+  SELECT c.customer_id, t.category, SUM(t.amount_cents) AS spend_cents
+    INTO spend_by_category
+    FROM customers c JOIN transactions t ON c.customer_id = t.customer_id
+    GROUP BY c.customer_id, t.category;
+endpoints:
+  - name: preferences
+    path: /preferences
+    table_name: preferences
+    index:
+      primary_key: [customer_id]
+  - name: spend_by_category
+    path: /spending
+    table_name: spend_by_category
+    index:
+      primary_key: [customer_id, category]

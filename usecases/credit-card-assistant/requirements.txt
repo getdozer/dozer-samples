@@ -1,0 +1,2 @@
+langchain-core>=1,<2
+qdrant-client>=1.13,<2
