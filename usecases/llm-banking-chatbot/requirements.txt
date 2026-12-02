@@ -1,0 +1,8 @@
+# Runtime dependencies of the llm-banking-chatbot sample.
+# Everything except the LangChain packages is needed for offline mode;
+# langchain-core is required by the chatbot (the chain), langchain-openai
+# only for --openai mode.
+langchain-core>=1.0
+langchain-openai>=1.0
+requests>=2.31
+PyYAML>=6.0
