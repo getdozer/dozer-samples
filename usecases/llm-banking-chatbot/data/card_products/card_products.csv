@@ -1,0 +1,9 @@
+product_id,name,annual_fee_usd,apr_percent,rewards,category,min_credit_score,perks
+P001,Aero Miles Platinum,95,18.9,3x miles on travel,travel,700,Free airport lounge access; No foreign transaction fees
+P002,Cashback Everyday,0,21.9,2% cashback on everything,cashback,650,No annual fee; 2% cashback on all purchases
+P003,Dine Rewards,0,19.9,4% cashback on dining,dining,660,4% dining cashback; First year no annual fee
+P004,Student Start,0,22.9,1% cashback on everything,student,600,No annual fee; Builds credit history
+P005,Business Edge,149,17.9,2x points on business spend,business,720,Expense management tools; 2x points on office supplies
+P006,Family Plus,49,19.9,3% cashback on groceries,family,670,3% groceries cashback; Free additional cards
+P007,Fuel Saver,0,20.9,5% cashback on fuel,fuel,640,5% fuel cashback; No annual fee
+P008,Lounge Elite,450,16.9,5x miles on travel,travel,780,Unlimited lounge access; Travel credit $200 per year
