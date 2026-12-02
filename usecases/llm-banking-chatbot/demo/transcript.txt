@@ -1,0 +1,47 @@
+$ ./run_tests.sh
+Ran 39 tests in 0.066s
+
+OK
+
+$ python -m app.banking_chatbot --customer C001 --scripted demo/questions.txt
+You: What is the best travel card for me?
+Hi Amara Chen! Based on your profile, here is my recommendation.
+
+Top pick: Aero Miles Platinum — 3x miles on travel. It costs $95 per year at 18.9% APR, and it fits because your top spending category is travel. Perks: Free airport lounge access; No foreign transaction fees.
+
+Other good fits:
+- Cashback Everyday (cashback): 2% cashback on everything, $0 per year, 21.9% APR.
+- Dine Rewards (dining): 4% cashback on dining, $0 per year, 19.9% APR.
+
+This is based only on your Dozer customer profile and the cards you are eligible for — I did not invent any product.
+
+You: What card should I get as a student?
+Hi Amara Chen! Based on your profile, here is my recommendation.
+
+Top pick: Student Start — 1% cashback on everything. It costs $0 per year at 22.9% APR, and it fits because your top spending category is travel. Perks: No annual fee; Builds credit history.
+
+Other good fits:
+- Aero Miles Platinum (travel): 3x miles on travel, $95 per year, 18.9% APR.
+- Cashback Everyday (cashback): 2% cashback on everything, $0 per year, 21.9% APR.
+
+This is based only on your Dozer customer profile and the cards you are eligible for — I did not invent any product.
+
+You: Which card gives the most cashback on groceries?
+Hi Amara Chen! Based on your profile, here is my recommendation.
+
+Top pick: Family Plus — 3% cashback on groceries. It costs $49 per year at 19.9% APR, and it fits because your top spending category is travel. Perks: 3% groceries cashback; Free additional cards.
+
+Other good fits:
+- Cashback Everyday (cashback): 2% cashback on everything, $0 per year, 21.9% APR.
+- Aero Miles Platinum (travel): 3x miles on travel, $95 per year, 18.9% APR.
+
+This is based only on your Dozer customer profile and the cards you are eligible for — I did not invent any product.
+
+$ python -m app.banking_chatbot --customer C011 --question "What card should I get as a student?"
+You: What card should I get as a student?
+Hi Kira Novak! Based on your profile, here is my recommendation.
+
+Top pick: Student Start — 1% cashback on everything. It costs $0 per year at 22.9% APR, and it fits because your top spending category is groceries. Perks: No annual fee; Builds credit history.
+
+This is based only on your Dozer customer profile and the cards you are eligible for — I did not invent any product.
+

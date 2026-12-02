@@ -1,0 +1,133 @@
+# Dozer + LLM + Vector DB + LangChain sample: LLM Banking Chatbot.
+#
+# Dozer ingests three local CSV datasets (customer profiles, transactions,
+# credit-card products), joins and aggregates them with streaming SQL, and
+# exposes the results as low-latency REST/gRPC APIs. The Python app in app/
+# reads those APIs, retrieves the most relevant card products with a local
+# TF-IDF vector store, and answers questions with LangChain — no API key
+# required (offline mode), or with OpenAI when OPENAI_API_KEY is set.
+#
+# Run with (Dozer v0.4.0; `dozer` with no subcommand does not work in
+# 0.4.0 — use `build` then `run`; `--ignore-pipe` keeps Dozer from
+# waiting on stdin when run from a script or non-interactive shell):
+#   dozer build -c ./dozer-config.yaml
+#   dozer run --ignore-pipe -c ./dozer-config.yaml
+# Dozer >= 0.4 exposes every cache automatically via the REST API at
+# /<table_name>, e.g.:
+#   curl -X POST http://localhost:8080/customer_profiles/query \
+#     --header 'Content-Type: application/json' --data-raw '{}'
+# NOTE: the v0.4.0 open-source binary runs the pipeline only — it does
+# NOT serve the REST/gRPC API (the API server was removed from the OSS
+# binary; the API is served by a Dozer Cloud deployment). `dozer run`
+# proves the pipeline executes live; see README.md for the full status.
+#
+# Dozer version tested against: v0.4.0 (see README.md for details).
+version: 1
+app_name: llm-banking-chatbot
+
+connections:
+  - config: !LocalStorage
+      details:
+        path: data
+      tables:
+        - !Table
+          name: customers
+          config: !CSV
+            path: customers
+            extension: .csv
+            marker_file: false
+        - !Table
+          name: transactions
+          config: !CSV
+            path: transactions
+            extension: .csv
+            marker_file: false
+        - !Table
+          name: card_products
+          config: !CSV
+            path: card_products
+            extension: .csv
+            marker_file: false
+    name: banking_data
+
+sql: |
+  -- UNIFIED CUSTOMER PROFILE
+  -- One row per customer: identity + segment + credit score, enriched with
+  -- lifetime transaction aggregates. This is the "single customer view" the
+  -- article describes, and the context the LLM receives for every answer.
+  SELECT c.customer_id, c.name, c.age, c.city, c.income_band,
+    c.credit_score, c.segment, c.member_since,
+    COUNT(t.txn_id) AS txn_count,
+    COALESCE(SUM(t.amount_usd), 0) AS total_spend,
+    COALESCE(AVG(t.amount_usd), 0) AS avg_txn_amount
+  INTO customer_profiles
+  FROM customers c
+  LEFT JOIN transactions t ON t.customer_id = c.customer_id
+  GROUP BY c.customer_id, c.name, c.age, c.city, c.income_band,
+    c.credit_score, c.segment, c.member_since;
+
+  -- SPEND BY CATEGORY
+  -- How much each customer spends per merchant category. The chatbot uses
+  -- the top category to explain *why* a card fits ("you spend most on
+  -- travel, so a miles card pays off").
+  SELECT customer_id, merchant_category,
+    COUNT(txn_id) AS txn_count, SUM(amount_usd) AS category_spend
+  INTO category_spending
+  FROM transactions
+  GROUP BY customer_id, merchant_category;
+
+  -- ELIGIBLE CARDS PER CUSTOMER
+  -- Every card whose minimum credit-score requirement the customer meets.
+  -- The vector store ranks these; the chatbot only ever recommends cards
+  -- from this list, so it never suggests a card the customer cannot get.
+  -- NOTE: written self-contained (customers JOIN card_products) instead of
+  -- FROM customer_profiles, because Dozer >= 0.4 cannot reference a table
+  -- created by an earlier statement's INTO in a later statement
+  -- ("table_name not found in any of the connections"). The result is
+  -- identical: customer_id / name / credit_score all come from customers.
+  -- NOTE 2: Dozer's SQL only allows '=' (and 'AND') in JOIN ON, and it has
+  -- no CROSS JOIN — so the range test (>=) lives in WHERE. The ON clause
+  -- below is a tautology on purpose: it forms the customer x card product
+  -- (every customer paired with every card) and WHERE keeps only the pairs
+  -- where the customer meets the card's minimum credit score.
+  SELECT c.customer_id, c.name, c.credit_score,
+    p.product_id, p.name AS product_name, p.annual_fee_usd,
+    p.apr_percent, p.rewards, p.category AS product_category,
+    p.min_credit_score, p.perks
+  INTO eligible_cards
+  FROM customers c
+  JOIN card_products p ON c.customer_id = c.customer_id
+  WHERE c.credit_score >= p.min_credit_score;
+
+sources:
+  - name: customers
+    table_name: customers
+    connection: banking_data
+
+  - name: transactions
+    table_name: transactions
+    connection: banking_data
+
+  - name: card_products
+    table_name: card_products
+    connection: banking_data
+
+# Dozer >= 0.4 requires at least one sink (`dozer build` fails with
+# "No sinks initialized" otherwise) and no longer accepts the old
+# top-level `endpoints:` section (removed in 0.4; every cache is exposed
+# automatically via the REST API at /<table_name>). These Dummy sinks are
+# no-ops that satisfy validation — one per SQL output table, because
+# `dozer build` also requires every SQL output table to be used by a
+# sink ("Output table ... not used in any sink"). The API serves all
+# caches regardless of sinks.
+sinks:
+  - name: dummy_profiles
+    config: !Dummy
+      table_name: customer_profiles
+  - name: dummy_spending
+    config: !Dummy
+      table_name: category_spending
+  - name: dummy_eligible
+    config: !Dummy
+      table_name: eligible_cards
+

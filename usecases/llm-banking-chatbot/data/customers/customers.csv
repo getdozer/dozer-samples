@@ -1,0 +1,13 @@
+customer_id,name,age,city,income_band,credit_score,segment,member_since
+C001,Amara Chen,29,Singapore,60000-80000,742,frequent-traveller,2021-03-14
+C002,Ben Okafor,34,London,80000-120000,781,frequent-traveller,2019-07-02
+C003,Carla Mendes,41,Sao Paulo,40000-60000,688,family,2020-11-25
+C004,Dev Patel,23,Mumbai,20000-40000,655,student,2023-01-10
+C005,Elena Rossi,38,Milan,80000-120000,765,young-professional,2018-05-19
+C006,Farid Hassan,45,Dubai,120000+,812,small-business,2017-09-30
+C007,Greta Novak,27,Berlin,40000-60000,701,young-professional,2022-02-08
+C008,Hiro Tanaka,52,Tokyo,80000-120000,795,family,2016-04-22
+C009,Ines Duarte,31,Lisbon,40000-60000,673,young-professional,2021-08-17
+C010,Jack Wilson,26,Sydney,60000-80000,719,frequent-traveller,2022-06-05
+C011,Kira Novak,22,Prague,0-20000,612,student,2023-09-01
+C012,Liam O'Connor,48,Dublin,120000+,834,small-business,2015-12-11
