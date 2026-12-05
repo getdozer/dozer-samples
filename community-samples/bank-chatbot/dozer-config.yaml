@@ -35,3 +35,4 @@ endpoints:
     index:
       primary_key:
         - customer_id
+        - name
