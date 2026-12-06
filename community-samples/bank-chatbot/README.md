@@ -36,6 +36,13 @@ Do not send real customer data. The CLI rejects non-loopback endpoint URLs.
 ## Evidence and remaining work
 
 Actual Linux Dozer 0.1.35 profile assertions passed in run47521596617.
-Four local Qdrant/filter/URL tests pass. LangChain/Ollama code imports, but actual
-model generation, live data updates, end-to-end demo and full acceptance are not
-yet verified. No mock Dozer is used. This is not a completed bounty submission.
+Run47604727677 additionally passed four retrieval/filter/URL tests and executed
+the actual Dozer -> embedded Qdrant -> LangChain -> Ollama 0.13.2 chain with
+Qwen2.5:0.5b on a disposable Linux runner. The observed answer was only
+`Travel Zero`: successful inference is not evidence of a sufficiently grounded
+explanation. No mock Dozer or model response was used.
+
+Live data updates, explicit multi-customer isolation assertions, stronger output
+validation and the short video are still pending. This is not a completed bounty
+submission. The workflow pins Python 3.11 because the runner's default Python
+could not install the selected scikit-learn release.
