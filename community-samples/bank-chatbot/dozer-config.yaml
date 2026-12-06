@@ -1,0 +1,38 @@
+app_name: bank-chatbot
+version: 1
+connections:
+  - name: bank
+    config: !LocalStorage
+      details:
+        path: data
+      tables:
+        - !Table
+          name: customers
+          config: !CSV
+            path: customers
+            extension: .csv
+        - !Table
+          name: transactions
+          config: !CSV
+            path: transactions
+            extension: .csv
+sources:
+  - name: customers
+    table_name: customers
+    connection: bank
+  - name: transactions
+    table_name: transactions
+    connection: bank
+sql: |
+  SELECT c.customer_id, c.name, SUM(t.amount) AS total_spend
+  INTO profiles
+  FROM customers c JOIN transactions t ON c.customer_id = t.customer_id
+  GROUP BY c.customer_id, c.name;
+endpoints:
+  - name: profiles
+    path: /profiles
+    table_name: profiles
+    index:
+      primary_key:
+        - customer_id
+        - name

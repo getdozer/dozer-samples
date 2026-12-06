@@ -1,0 +1,4 @@
+transaction_id,customer_id,amount,category
+100,1,300,travel
+101,1,40,groceries
+102,2,50,groceries

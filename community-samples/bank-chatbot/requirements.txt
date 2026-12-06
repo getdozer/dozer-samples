@@ -1,0 +1,4 @@
+langchain-core==1.2.5
+langchain-ollama==1.0.1
+qdrant-client==1.16.2
+scikit-learn==1.8.0
