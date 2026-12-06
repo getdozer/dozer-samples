@@ -42,7 +42,19 @@ Qwen2.5:0.5b on a disposable Linux runner. The observed answer was only
 `Travel Zero`: successful inference is not evidence of a sufficiently grounded
 explanation. No mock Dozer or model response was used.
 
-Live data updates, explicit multi-customer isolation assertions, stronger output
-validation and the short video are still pending. This is not a completed bounty
-submission. The workflow pins Python 3.11 because the runner's default Python
-could not install the selected scikit-learn release.
+Run47607128063 passed six tests and actual structured local-model selections:
+Ada/travel selected Travel Zero, Lin/groceries selected Grocery Zero. The model
+returns only a validated product ID; displayed customer, spending, product terms
+and annual fee are copied deterministically from the current Dozer/catalogue
+facts, not model-authored explanations. An unknown/unretrieved ID fails closed.
+This does not establish suitability, eligibility or a real product recommendation.
+
+The same run added a new synthetic transaction CSV and observed Dozer update
+Ada's aggregate from 340 to 346 while Lin stayed at 50. `verify_live_update.py`
+is for disposable clean checkouts only; it intentionally leaves its synthetic
+event in place. Re-running it against the same directory is rejected.
+
+The required short video is still pending. This is not a completed bounty
+submission. Python 3.11 is selected because the runner's default Python could
+not install the selected scikit-learn release. Direct dependencies are pinned;
+the Ollama model tag is not yet a content-pinned model lock.
