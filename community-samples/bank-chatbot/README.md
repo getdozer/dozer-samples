@@ -1,0 +1,41 @@
+# Synthetic bank chatbot (work in progress)
+
+This sample uses actual Dozer 0.1.35 to join the customer and transaction CSV
+datasets. The data and card products are entirely synthetic, not financial advice.
+
+## Runtime prerequisites
+
+Linux x86_64, the official Dozer 0.1.35 release, Python 3.11+, `protoc`, and
+standard protobuf headers are required. On Debian/Ubuntu install
+`protobuf-compiler libprotobuf-dev` and set `PROTOC_INCLUDE=/usr/include`.
+
+From this directory run `dozer --ignore-pipe -c dozer-config.yaml`.
+In another terminal run `python verify_dozer.py`: Ada must total 340, Lin 50.
+The aggregate endpoint uses both grouped columns as its primary key.
+
+## Retrieval and generation
+
+Create an isolated Python environment and install `requirements.txt`.
+Run `python -m unittest -v test_chatbot.py`.
+
+With Dozer running:
+
+```sh
+python chatbot.py --customer 1 --question "travel purchase rewards" --max-fee 0 --context-only
+```
+
+The real embedded Qdrant store searches local lexical hashing vectors and applies
+the annual-fee filter before returning products. These are not semantic model
+embeddings. No hosted vector service, embedding key or paid API is required.
+
+For generation, separately install a local Ollama server and pull `qwen2.5:0.5b`,
+then omit `--context-only`. LangChain's prompt/model chain calls only the loopback
+Ollama endpoint. Model downloads require disk/network capacity, not paid tokens.
+Do not send real customer data. The CLI rejects non-loopback endpoint URLs.
+
+## Evidence and remaining work
+
+Actual Linux Dozer 0.1.35 profile assertions passed in run47521596617.
+Four local Qdrant/filter/URL tests pass. LangChain/Ollama code imports, but actual
+model generation, live data updates, end-to-end demo and full acceptance are not
+yet verified. No mock Dozer is used. This is not a completed bounty submission.

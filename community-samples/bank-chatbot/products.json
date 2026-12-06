@@ -1,0 +1,5 @@
+[
+  {"id": 1, "name": "Travel Zero", "annual_fee": 0, "description": "Travel credit card with no annual fee and travel purchase rewards. Synthetic product, not a real offer."},
+  {"id": 2, "name": "Grocery Zero", "annual_fee": 0, "description": "Grocery everyday spending credit card with no annual fee. Synthetic product, not a real offer."},
+  {"id": 3, "name": "Travel Premium", "annual_fee": 95, "description": "Travel premium credit card with lounge benefits and annual fee. Synthetic product, not a real offer."}
+]
