@@ -1,4 +1,4 @@
-# Synthetic bank chatbot (work in progress)
+# Synthetic bank chatbot
 
 This sample uses actual Dozer 0.1.35 to join the customer and transaction CSV
 datasets. The data and card products are entirely synthetic, not financial advice.
@@ -54,7 +54,14 @@ Ada's aggregate from 340 to 346 while Lin stayed at 50. `verify_live_update.py`
 is for disposable clean checkouts only; it intentionally leaves its synthetic
 event in place. Re-running it against the same directory is rejected.
 
-The required short video is still pending. This is not a completed bounty
-submission. Python 3.11 is selected because the runner's default Python could
+An actual 26.9-second terminal recording is available in the contributor fork:
+[demo video](https://github.com/Aming9303/dozer-samples/blob/evidence/bank-chatbot-1690/evidence/bank-chatbot-1690.mp4).
+[Run47609779409](https://github.com/Aming9303/dozer-samples/actions/runs/47609779409)
+passed six tests and recorded both actual local-model selections and the live
+CSV update on a disposable Linux virtual display. No user desktop was captured.
+With Dozer and Ollama running in a clean checkout, `bash demo.sh` reproduces the
+sequence; it adds a synthetic transaction and must not be repeated in place.
+
+Python 3.11 is selected because the runner's default Python could
 not install the selected scikit-learn release. Direct dependencies are pinned;
 the Ollama model tag is not yet a content-pinned model lock.
