@@ -1,0 +1,6 @@
+[
+  {"name": "Waypoint", "travel": 4, "grocery": 1, "dining": 1},
+  {"name": "Pantry", "travel": 1, "grocery": 4, "dining": 1},
+  {"name": "Bistro", "travel": 1, "grocery": 1, "dining": 4},
+  {"name": "Canvas", "travel": 2, "grocery": 2, "dining": 2}
+]
