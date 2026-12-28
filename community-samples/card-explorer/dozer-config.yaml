@@ -1,0 +1,59 @@
+app_name: card-advisor
+version: 1
+connections:
+  - name: bank
+    config: !LocalStorage
+      details:
+        path: data
+      tables:
+        - !Table
+          name: profiles
+          config: !CSV
+            path: profiles
+            extension: .csv
+        - !Table
+          name: transactions
+          config: !CSV
+            path: transactions
+            extension: .csv
+sources:
+  - name: profiles
+    table_name: profiles
+    connection: bank
+  - name: transactions
+    table_name: transactions
+    connection: bank
+api:
+  rest:
+    host: 127.0.0.1
+    port: 58080
+    cors: false
+    enable_sql: false
+  grpc:
+    enabled: false
+    host: 127.0.0.1
+  pgwire:
+    enabled: false
+    host: 127.0.0.1
+  app_grpc:
+    host: 127.0.0.1
+    port: 58081
+sql: |
+  SELECT p.customer_id AS customer_id, p.display_name AS display_name,
+    p.preference AS preference, COUNT(t.transaction_id) AS transaction_count,
+    SUM(t.amount_cents) AS total_cents,
+    SUM(CASE WHEN t.category = 'travel' THEN t.amount_cents ELSE 0 END) AS travel_cents,
+    SUM(CASE WHEN t.category = 'grocery' THEN t.amount_cents ELSE 0 END) AS grocery_cents,
+    SUM(CASE WHEN t.category = 'dining' THEN t.amount_cents ELSE 0 END) AS dining_cents
+  INTO customer_summary
+  FROM profiles p INNER JOIN transactions t ON p.customer_id = t.customer_id
+  GROUP BY p.customer_id, p.display_name, p.preference;
+endpoints:
+  - name: customer_summary
+    path: /profiles
+    table_name: customer_summary
+    index:
+      primary_key:
+        - customer_id
+        - display_name
+        - preference
